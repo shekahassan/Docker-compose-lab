@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test-It App</title></head>
+<body>
+<h1>Test-It Restaurant</h1>
+<input id="name" placeholder="Customer Name"/>
+<button onclick="order()">Place Order</button>
+<script>
+function order(){
+ fetch('http://localhost:3001/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value})})
+ .then(r=>r.json()).then(d=>alert('Order placed'));
+}
+</script>
+</body>
+</html>
